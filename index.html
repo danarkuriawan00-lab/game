@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>Game Tebak Angka (1-10)</h1>
+    <input type="number" id="userGuess" placeholder="Masukkan angka">
+    <button onclick="kirimTebakan()">Cek Jawaban</button>
+    <p id="hasil"></p>
+
+    <script>
+        async function kirimTebakan() {
+            let angka = document.getElementById('userGuess').value;
+            
+            // JavaScript mengirim data ke Python
+            let response = await fetch('/tebak', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({angka: angka})
+            });
+            
+            let data = await response.json();
+            document.getElementById('hasil').innerText = data.pesan;
+        }
+    </script>
+</body>
+</html>
